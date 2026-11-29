@@ -1,0 +1,22 @@
+name: Paper Presence witness
+run-name: Paper Presence ${{ inputs.client_key }}
+on:
+  workflow_dispatch:
+    inputs:
+      client_key:
+        required: true
+        type: string
+      provider:
+        required: true
+        type: choice
+        options: [gemini, openai, claude]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  witness:
+    uses: nkunievsky/paper-presence-witness-probe/.github/workflows/continuity.yml@5bf25351e43e5b2e791c2c6833fcc1329829b9de
+    with:
+      client_key: ${{ inputs.client_key }}
+      provider: ${{ inputs.provider }}
