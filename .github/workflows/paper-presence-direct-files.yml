@@ -1,0 +1,27 @@
+name: Proof of Human Work direct Files
+run-name: Paper Presence ${{ inputs.client_key }}
+on:
+  workflow_dispatch:
+    inputs:
+      client_key:
+        required: true
+        type: string
+      signal_id:
+        required: true
+        type: string
+      provider:
+        required: true
+        type: choice
+        options: [gemini, openai, claude]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  witness:
+    uses: nkunievsky/paper-presence-witness-probe/.github/workflows/direct-files.yml@6173de155ddf4c84259ee24ebfa556c782d4c758
+    with:
+      client_key: ${{ inputs.client_key }}
+      provider: ${{ inputs.provider }}
+    secrets:
+      rtc_offer: ${{ secrets[format('POHW_ICE_{0}', inputs.signal_id)] }}
