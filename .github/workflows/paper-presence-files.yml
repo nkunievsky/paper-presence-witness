@@ -1,0 +1,22 @@
+name: Proof of Human Work Gemini Files
+run-name: Paper Presence ${{ inputs.client_key }}
+on:
+  workflow_dispatch:
+    inputs:
+      client_key:
+        required: true
+        type: string
+      provider:
+        required: true
+        type: choice
+        options: [gemini]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  witness:
+    uses: nkunievsky/paper-presence-witness-probe/.github/workflows/gemini-files.yml@09cc610a9f634874725e8d76beea3fe625e670c9
+    with:
+      client_key: ${{ inputs.client_key }}
+      provider: ${{ inputs.provider }}
